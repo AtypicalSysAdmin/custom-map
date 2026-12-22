@@ -83,7 +83,7 @@ const MapController: React.FC<{
   useEffect(() => {
     if (fitBoundsPath && fitBoundsPath.length > 0) {
       const bounds = L.latLngBounds(fitBoundsPath);
-      map.fitBounds(bounds, { 
+      map.fitBounds(bounds, {
         padding: [80, 80],
         maxZoom: 16,
         animate: true,
@@ -109,7 +109,7 @@ export const MapComponent: React.FC<MapComponentProps> = ({
   onClearFlyTo,
   onClearFitBounds,
 }) => {
-  const defaultCenter: [number, number] = [40.7128, -74.0060]; // New York City
+  const defaultCenter: [number, number] = [49.303191, -123.145140]; // Vancouver
   const defaultZoom = 13;
 
   return (
@@ -125,7 +125,7 @@ export const MapComponent: React.FC<MapComponentProps> = ({
           url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
           maxZoom={19}
         />
-        
+
         {/* Custom zoom controls styled nicely and aligned right */}
         <div className="leaflet-top leaflet-right">
           <div className="leaflet-control-zoom leaflet-bar leaflet-control">
@@ -233,7 +233,7 @@ export const MapComponent: React.FC<MapComponentProps> = ({
           onAddPathPoint={onAddPathPoint}
           onAddMarkerClick={onAddMarkerClick}
         />
-        
+
         <MapController
           flyToCoords={flyToCoords}
           fitBoundsPath={fitBoundsPath}
